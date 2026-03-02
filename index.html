@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arma tu Plato del Buen Comer</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#56ab2f,#a8e063);
+    text-align:center;
+    color:#333;
+}
+
+h1{
+    color:white;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    margin:20px auto;
+    padding:20px;
+    width:90%;
+    max-width:900px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.plato{
+    width:300px;
+    height:300px;
+    margin:20px auto;
+    border-radius:50%;
+    background:conic-gradient(
+        #2ecc71 0% 50%,
+        #f1c40f 50% 75%,
+        #e74c3c 75% 100%
+    );
+    transition:0.5s;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.verde{background:#2ecc71;color:white;}
+.amarillo{background:#f1c40f;}
+.rojo{background:#e74c3c;color:white;}
+.azul{background:#3498db;color:white;}
+
+select{
+    padding:8px;
+    margin:10px;
+    border-radius:10px;
+}
+
+.info{
+    margin-top:20px;
+    padding:15px;
+    background:#f9f9f9;
+    border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🥗 ARMA TU PLATO DEL BUEN COMER</h1>
+
+<div class="container">
+
+<h2>Selecciona un caso:</h2>
+
+<select id="caso" onchange="adaptarCaso()">
+<option value="normal">Alumno promedio</option>
+<option value="futbol">Alumno que entrena fútbol</option>
+<option value="sedentario">Estudiante 8 horas sentado</option>
+<option value="sobrepeso">Persona con sobrepeso</option>
+</select>
+
+<div class="plato" id="plato"></div>
+
+<h3>Ajusta las proporciones:</h3>
+
+<button class="verde" onclick="cambiar(60,25,15)">Más verduras</button>
+<button class="amarillo" onclick="cambiar(50,35,15)">Más cereales</button>
+<button class="rojo" onclick="cambiar(50,25,25)">Más proteína</button>
+<button class="azul" onclick="cambiar(50,25,25)">Plato equilibrado</button>
+
+<div class="info" id="explicacion">
+La mitad del plato debe ser frutas y verduras.
+</div>
+
+<h3>Reflexión Final</h3>
+<p>Si hoy armaras tu plato real, ¿cómo se vería?  
+¿Qué cambiarías?  
+¿Qué tan lejos estás de un plato equilibrado?</p>
+
+</div>
+
+<script>
+
+function cambiar(v,c,p){
+document.getElementById("plato").style.background =
+`conic-gradient(
+#2ecc71 0% ${v}%,
+#f1c40f ${v}% ${v+c}%,
+#e74c3c ${v+c}% 100%)`;
+
+document.getElementById("explicacion").innerHTML =
+`🟢 Verduras y frutas: ${v}%<br>
+🟡 Cereales: ${c}%<br>
+🔴 Proteínas: ${p}%<br><br>
+Recuerda que la mitad ideal debe ser verduras y frutas, preferir cereales integrales y beber agua natural.`;
+}
+
+function adaptarCaso(){
+let caso = document.getElementById("caso").value;
+
+if(caso==="futbol"){
+cambiar(50,35,15);
+document.getElementById("explicacion").innerHTML =
+"⚽ Alumno que entrena fútbol:<br>Necesita más energía, por eso aumentan los cereales integrales. Las verduras siguen siendo la base.";
+}
+
+if(caso==="sedentario"){
+cambiar(60,20,20);
+document.getElementById("explicacion").innerHTML =
+"📚 Estudiante sedentario:<br>Debe aumentar verduras y reducir cereales para evitar exceso de energía.";
+}
+
+if(caso==="sobrepeso"){
+cambiar(65,20,15);
+document.getElementById("explicacion").innerHTML =
+"⚖ Persona con sobrepeso:<br>Se priorizan verduras y frutas, se controlan cereales y proteínas.";
+}
+
+if(caso==="normal"){
+cambiar(50,25,25);
+}
+}
+
+</script>
+
+</body>
+</html>
